@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>Vislice — Voditelj</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="stylesheet" href="./style.css?v=1">
+</head>
+<body>
+  <header id="header">
+    <h1>Vislice — Voditelj</h1>
+    <div id="mistakes">Napake: 0 / 8</div>
+    <button type="button" id="installBtn" style="display:none;">Namesti</button>
+  </header>
+  <div id="setupBar">
+    <button type="button" id="randomBtn">Naključna beseda</button>
+    <select id="poolSelect" aria-label="Težavnost besed">
+      <option value="easy">Lahke (top 1500)</option>
+      <option value="medium">Srednje (top 5000)</option>
+      <option value="all">Vse besede</option>
+    </select>
+    <button type="button" id="customBtn">Vpiši besedo</button>
+    <button type="button" id="toggleSecretBtn">Pokaži rešitev</button>
+  </div>
+  <div id="customRow" style="display:none;">
+    <input type="text" id="customInput" placeholder="Vpiši skrivno besedo ali frazo..." autocomplete="off">
+    <button type="button" id="startCustomBtn">Začni</button>
+  </div>
+  <div id="gameArea">
+    <div id="letterBoxes"></div>
+    <canvas id="hangmanCanvas" width="180" height="150"></canvas>
+    <div id="statusBanner"></div>
+  </div>
+  <div id="keyboard"></div>
+  <footer>
+    <script src="./slo_crossword_words.js"></script>
+    <script src="./game.js?v=1"></script>
+    <script>
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('./sw.js');
+        navigator.serviceWorker.addEventListener('controllerchange', () => location.reload());
+      }
+    </script>
+  </footer>
+</body>
+</html>

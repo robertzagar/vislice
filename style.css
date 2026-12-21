@@ -1,0 +1,28 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #0d0f14; color: #f1f5f9; font-family: system-ui, -apple-system, sans-serif; display: flex; flex-direction: column; height: 100dvh; overflow-x: hidden; user-select: none; }
+#header { background: #161a23; padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #262d3d; }
+#header h1 { font-size: 17px; }
+#mistakes { font-weight: 700; color: #ffd700; font-size: 14px; }
+#setupBar, #customRow { padding: 8px 10px; background: #161a23; display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; border-bottom: 1px solid #262d3d; }
+button, select { background: #232936; color: #f1f5f9; border: 1px solid #384259; border-radius: 7px; padding: 6px 10px; font-size: 13px; font-weight: 600; cursor: pointer; }
+button:active { transform: scale(0.97); }
+#installBtn { background: #0e4f5c; border-color: #00ffff; }
+#startCustomBtn { background: #00b853; border-color: #00e676; color: #06140c; }
+#customInput { flex: 1; max-width: 240px; padding: 6px 10px; border-radius: 7px; border: 1px solid #475569; background: #0d0f14; color: #ffffff; font-size: 14px; }
+#gameArea { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 8px; overflow-y: auto; }
+#letterBoxes { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 8px 0 12px; }
+.slot-col { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.position-label { font-size: 11px; font-weight: 700; color: #94a3b8; }
+.letter-box { width: 34px; height: 38px; border: 2px solid #475569; border-radius: 6px; background: #181d28; display: flex; align-items: center; justify-content: center; font-size: 21px; font-weight: 700; }
+.letter-box.revealed { border-color: #00b853; background: #143626; color: #ffffff; }
+.letter-box.peeked { border-color: #ffd700; color: #ffd700; }
+.letter-box.spacer { width: 16px; border: none; background: transparent; }
+#hangmanCanvas { border: 1px solid #262d3d; border-radius: 8px; background: #12161f; }
+#statusBanner { margin-top: 8px; font-size: 16px; font-weight: 700; text-align: center; min-height: 24px; }
+.game-over.win { color: #00e676; }
+.game-over.lose { color: #ff5252; }
+#keyboard { padding: 10px 8px 14px; background: #161a23; border-top: 1px solid #262d3d; display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+#keyboard .letter-btn { min-height: 44px; font-size: 18px; font-weight: 700; background: #232936; color: #f1f5f9; border: 1px solid #384259; border-radius: 8px; padding: 0; }
+#keyboard .letter-btn.guessed { background: #00b853; border-color: #00e676; color: #06140c; }
+#keyboard .letter-btn.wrong { background: #e53935; border-color: #ff6f60; color: #ffffff; opacity: 0.78; }
+.position-toast { position: fixed; top: 62px; left: 50%; transform: translateX(-50%); background: #00b853; color: #06140c; font-weight: 700; padding: 8px 16px; border-radius: 20px; font-size: 14px; z-index: 1000; white-space: nowrap; box-shadow: 0 4px 14px rgba(0,0,0,0.45); }
