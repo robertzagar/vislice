@@ -1,4 +1,4 @@
-const CACHE = "vislice-voditelj-v1";
+const CACHE = "vislice-voditelj-v9";
 const ASSETS = ["./", "./index.html", "./style.css?v=1", "./game.js?v=1", "./slo_crossword_words.js", "./manifest.json", "./icon-192.png", "./icon-512.png"];
 self.addEventListener("install", e => {
   self.skipWaiting();
