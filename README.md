@@ -20,3 +20,5 @@ Besedišče je pridobljeno iz morfološkega leksikona **Sloleks 3.1** (repozitor
 
 ### 🛠️ Razvoj
 Začetna zasnova igre je bila ustvarjena s pomočjo lokalnega AI, nato pa nadgrajena v samostojno igro s točkovanjem, nizom zmag, namigi za točke, predčasnim ugibanjem besed in zvočnimi učinki.
+
+[![Donate with PayPal](https://img.shields.io/badge/Donate-PayPal-00457C?style=for-the-badge&logo=paypal&logoColor=white)](https://paypal.me/robertzagar)
