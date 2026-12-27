@@ -6,7 +6,7 @@
   <title>Vislice</title>
   <link rel="manifest" href="./manifest.json">
   <link rel="apple-touch-icon" href="./icon-192.png">
-  <link rel="stylesheet" href="./style.css?v=15">
+  <link rel="stylesheet" href="./style.css?v=16">
 </head>
 <body>
   <header id="header">
@@ -39,14 +39,28 @@
     <div id="statusBanner"></div>
   </div>
   <div id="keyboard"></div>
+  <div style="text-align:center;font-size:11px;color:#64748b;padding:2px 0 6px;background:#161a23;flex-shrink:0;">
+    <span id="appVer" style="cursor:pointer;text-decoration:underline;" title="Tapni za osvežitev">v16 🔄</span>
+  </div>
   <footer>
     <script src="./slo_crossword_words.js"></script>
-    <script src="./game.js?v=15"></script>
+    <script src="./game.js?v=16"></script>
     <script>
       if ('serviceWorker' in navigator) {
-        navigator.serviceWorker.register('./sw.js');
+        navigator.serviceWorker.register('./sw.js').then(r => r.update());
         navigator.serviceWorker.addEventListener('controllerchange', () => location.reload());
       }
+      document.getElementById('appVer')?.addEventListener('click', async () => {
+        if ('caches' in window) {
+          const keys = await caches.keys();
+          await Promise.all(keys.map(k => caches.delete(k)));
+        }
+        if ('serviceWorker' in navigator) {
+          const regs = await navigator.serviceWorker.getRegistrations();
+          await Promise.all(regs.map(r => r.unregister()));
+        }
+        location.reload(true);
+      });
     </script>
   </footer>
 </body>
