@@ -6,7 +6,7 @@
   <title>Vislice</title>
   <link rel="manifest" href="./manifest.json">
   <link rel="apple-touch-icon" href="./icon-192.png">
-  <link rel="stylesheet" href="./style.css?v=13">
+  <link rel="stylesheet" href="./style.css?v=14">
 </head>
 <body>
   <header id="header">
@@ -35,13 +35,13 @@
   <div id="gameArea">
     <div id="mistakes">Napake: 0 / 8</div>
     <div id="letterBoxes"></div>
-    <canvas id="hangmanCanvas" width="180" height="150"></canvas>
+    <canvas id="hangmanCanvas" width="170" height="114"></canvas>
     <div id="statusBanner"></div>
   </div>
   <div id="keyboard"></div>
   <footer>
     <script src="./slo_crossword_words.js"></script>
-    <script src="./game.js?v=13"></script>
+    <script src="./game.js?v=14"></script>
     <script>
       if ('serviceWorker' in navigator) {
         navigator.serviceWorker.register('./sw.js');

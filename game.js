@@ -125,14 +125,14 @@ function renderHangman() {
   ctx.lineCap = 'round';
   ctx.strokeStyle = wrongGuesses >= MAX_MISTAKES ? '#ff5252' : '#e2e8f0';
   const line = (x1, y1, x2, y2) => { ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke(); };
-  if (wrongGuesses >= 1) line(25, 135, 115, 135);
-  if (wrongGuesses >= 2) line(50, 135, 50, 18);
-  if (wrongGuesses >= 3) { line(50, 18, 120, 18); line(50, 42, 74, 18); }
-  if (wrongGuesses >= 4) line(120, 18, 120, 36);
-  if (wrongGuesses >= 5) { ctx.beginPath(); ctx.arc(120, 50, 14, 0, Math.PI * 2); ctx.stroke(); }
-  if (wrongGuesses >= 6) line(120, 64, 120, 102);
-  if (wrongGuesses >= 7) { line(120, 74, 98, 92); line(120, 74, 142, 92); }
-  if (wrongGuesses >= 8) { line(120, 102, 102, 126); line(120, 102, 138, 126); }
+  if (wrongGuesses >= 1) line(25, 104, 115, 104);
+  if (wrongGuesses >= 2) line(50, 104, 50, 12);
+  if (wrongGuesses >= 3) { line(50, 12, 118, 12); line(50, 32, 70, 12); }
+  if (wrongGuesses >= 4) line(118, 12, 118, 26);
+  if (wrongGuesses >= 5) { ctx.beginPath(); ctx.arc(118, 38, 11, 0, Math.PI * 2); ctx.stroke(); }
+  if (wrongGuesses >= 6) line(118, 49, 118, 78);
+  if (wrongGuesses >= 7) { line(118, 57, 98, 72); line(118, 57, 138, 72); }
+  if (wrongGuesses >= 8) { line(118, 78, 102, 98); line(118, 78, 134, 98); }
 }
 
 function handleFullWordGuess(rawGuess) {
