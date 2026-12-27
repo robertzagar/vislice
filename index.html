@@ -3,31 +3,37 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-  <title>Vislice — Voditelj</title>
+  <title>Vislice</title>
   <link rel="manifest" href="./manifest.json">
-  <link rel="stylesheet" href="./style.css?v=1">
+  <link rel="apple-touch-icon" href="./icon-192.png">
+  <link rel="stylesheet" href="./style.css?v=13">
 </head>
 <body>
   <header id="header">
-    <h1>Vislice — Voditelj</h1>
-    <div id="mistakes">Napake: 0 / 8</div>
+    <h1>Vislice</h1>
+    <div id="hudStats">
+      <span id="pointsBadge">Točke: 30</span>
+      <span id="streakBadge">Niz: 0</span>
+    </div>
     <button type="button" id="installBtn" style="display:none;">Namesti</button>
   </header>
   <div id="setupBar">
-    <button type="button" id="randomBtn">Naključna beseda</button>
     <select id="poolSelect" aria-label="Težavnost besed">
       <option value="easy">Lahke (top 1500)</option>
       <option value="medium">Srednje (top 5000)</option>
       <option value="all">Vse besede</option>
     </select>
-    <button type="button" id="customBtn">Vpiši besedo</button>
-    <button type="button" id="toggleSecretBtn">Pokaži rešitev</button>
+    <button type="button" id="guessWordBtn">✍️ Ugani besedo</button>
+    <button type="button" id="hintBtn">💡 Namig (-15 t.)</button>
+    <button type="button" id="soundBtn">🔇 Zvok</button>
+    <button type="button" id="randomBtn">Nova beseda</button>
   </div>
-  <div id="customRow" style="display:none;">
-    <input type="text" id="customInput" placeholder="Vpiši skrivno besedo ali frazo..." autocomplete="off">
-    <button type="button" id="startCustomBtn">Začni</button>
+  <div id="guessRow" style="display:none;padding:8px 10px;background:#161a23;gap:6px;justify-content:center;border-bottom:1px solid #262d3d;">
+    <input type="text" id="guessWordInput" placeholder="Vpiši celotno besedo..." autocomplete="off" style="flex:1;max-width:220px;padding:6px 10px;border-radius:8px;border:1px solid #475569;background:#0d0f14;color:#fff;font-size:14px;text-transform:uppercase;">
+    <button type="button" id="submitWordBtn" style="background:#00b853;border-color:#00e676;color:#05140c;">Potrdi</button>
   </div>
   <div id="gameArea">
+    <div id="mistakes">Napake: 0 / 8</div>
     <div id="letterBoxes"></div>
     <canvas id="hangmanCanvas" width="180" height="150"></canvas>
     <div id="statusBanner"></div>
@@ -35,7 +41,7 @@
   <div id="keyboard"></div>
   <footer>
     <script src="./slo_crossword_words.js"></script>
-    <script src="./game.js?v=1"></script>
+    <script src="./game.js?v=13"></script>
     <script>
       if ('serviceWorker' in navigator) {
         navigator.serviceWorker.register('./sw.js');
